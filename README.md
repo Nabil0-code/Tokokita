@@ -56,4 +56,4 @@ Aplikasi web berbasis **Laravel** dan **Bootstrap 5** untuk mengelola operasiona
 
 ## Pembagian Tugas Kelompok
 - **Anggota 1 (Nabil)**: Setup proyek & arsitektur database, Autentikasi Manual (`AuthController`), Layout Bootstrap 5 & Dashboard (`DashboardController`), serta modul CRUD Kategori & Produk (`CategoryController`, `ProductController`).
-- **Anggota 2**: Modul CRUD Pelanggan (`CustomerController`) dan Transaksi Pesanan beserta logika sinkronisasi stok (`OrderController`).
+- **Anggota 2 (Daffa)**: Modul CRUD Pelanggan (`CustomerController`) dan Transaksi Pesanan beserta logika sinkronisasi stok (`OrderController`).
