@@ -51,7 +51,7 @@ Aplikasi web berbasis **Laravel** dan **Bootstrap 5** untuk mengelola operasiona
    php artisan serve
    ```
    Akses aplikasi di `http://127.0.0.1:8000` menggunakan akun kasir default:
-   - **Email**: `kasir@tokokita.test`
+   - **Email**: `kasir@gmail.com`
    - **Password**: `password123`
 
 ## Pembagian Tugas Kelompok
