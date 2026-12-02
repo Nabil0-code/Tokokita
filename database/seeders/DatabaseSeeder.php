@@ -26,7 +26,7 @@ class DatabaseSeeder extends Seeder
         // 1. Akun kasir default untuk pengujian login
         $admin = User::create([
             'name'     => 'Kasir Utama',
-            'email'    => 'kasir@tokokita.test',
+            'email'    => 'kasir@gmail.com',
             'password' => Hash::make('password123'),
         ]);
 

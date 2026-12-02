@@ -10,7 +10,7 @@
                     @csrf
                     <div class="mb-3">
                         <label class="form-label">Email</label>
-                        <input type="email" name="email" value="{{ old('email') }}" class="form-control" placeholder="kasir@tokokita.test" required autofocus>
+                        <input type="email" name="email" value="{{ old('email') }}" class="form-control" placeholder="******@gmail.com" required autofocus>
                     </div>
                     <div class="mb-3">
                         <label class="form-label">Password</label>
