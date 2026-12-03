@@ -12,14 +12,21 @@ use Illuminate\Http\Request;
 class ProductController extends Controller
 {
     /**
-     * Menampilkan daftar seluruh produk terbaru beserta informasi kategorinya.
+     * Menampilkan daftar seluruh produk (dengan opsi filter kategori).
      */
-    public function index()
+    public function index(Request $request)
     {
-        // Eager loading relasi 'category' untuk mencegah masalah N+1 query saat merender tabel
-        $products = Product::with('category')->latest()->get();
+        $categories = Category::orderBy('name')->get();
 
-        return view('products.index', compact('products'));
+        // Filter produk jika parameter category_id dipilih pada dropdown
+        $products = Product::with('category')
+            ->when($request->filled('category_id'), function ($query) use ($request) {
+                $query->where('category_id', $request->category_id);
+            })
+            ->latest()
+            ->get();
+
+        return view('products.index', compact('products', 'categories'));
     }
 
     /**
@@ -28,7 +35,6 @@ class ProductController extends Controller
     public function create()
     {
         $categories = Category::orderBy('name')->get();
-
         return view('products.create', compact('categories'));
     }
 
@@ -38,11 +44,11 @@ class ProductController extends Controller
     public function store(Request $request)
     {
         $validated = $request->validate([
-            'category_id' => ['required', 'exists:categories,id'], // Pastikan ID kategori terdaftar di tabel categories
-            'sku'         => ['required', 'string', 'max:30', 'unique:products,sku'], // Kode SKU wajib unik per produk
+            'category_id' => ['required', 'exists:categories,id'],
+            'sku'         => ['required', 'string', 'max:30', 'unique:products,sku'],
             'name'        => ['required', 'string', 'max:150'],
-            'price'       => ['required', 'integer', 'min:100'], // Harga minimal Rp 100
-            'stock'       => ['required', 'integer', 'min:0'],   // Stok tidak boleh bernilai negatif
+            'price'       => ['required', 'integer', 'min:100'],
+            'stock'       => ['required', 'integer', 'min:0'],
         ]);
 
         Product::create($validated);
@@ -57,7 +63,6 @@ class ProductController extends Controller
     public function edit(Product $product)
     {
         $categories = Category::orderBy('name')->get();
-
         return view('products.edit', compact('product', 'categories'));
     }
 
@@ -68,7 +73,6 @@ class ProductController extends Controller
     {
         $validated = $request->validate([
             'category_id' => ['required', 'exists:categories,id'],
-            // Abaikan ID produk saat ini agar validasi unique tidak menolak kode SKU miliknya sendiri
             'sku'         => ['required', 'string', 'max:30', 'unique:products,sku,' . $product->id],
             'name'        => ['required', 'string', 'max:150'],
             'price'       => ['required', 'integer', 'min:100'],
