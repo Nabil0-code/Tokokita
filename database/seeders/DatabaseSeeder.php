@@ -46,7 +46,8 @@ class DatabaseSeeder extends Seeder
             'description' => 'Kabel data, baterai, dan perlengkapan gadget.',
         ]);
 
-        // 3. Data master produk yang terhubung ke masing-masing category_id
+        // 3. Data master produk (5 produk per kategori = 15 produk)
+        // Kategori 1: Makanan & Minuman
         $prod1 = Product::create([
             'category_id' => $catMinuman->id,
             'sku'         => 'PRD-001',
@@ -55,20 +56,118 @@ class DatabaseSeeder extends Seeder
             'stock'       => 25,
         ]);
 
+        Product::create([
+            'category_id' => $catMinuman->id,
+            'sku'         => 'PRD-002',
+            'name'        => 'Air Mineral Botol 600ml',
+            'price'       => 4000,
+            'stock'       => 50,
+        ]);
+
+        Product::create([
+            'category_id' => $catMinuman->id,
+            'sku'         => 'PRD-003',
+            'name'        => 'Roti Cokelat Kemasan',
+            'price'       => 7500,
+            'stock'       => 20,
+        ]);
+
+        Product::create([
+            'category_id' => $catMinuman->id,
+            'sku'         => 'PRD-004',
+            'name'        => 'Keripik Kentang Original 68g',
+            'price'       => 11000,
+            'stock'       => 18,
+        ]);
+
+        Product::create([
+            'category_id' => $catMinuman->id,
+            'sku'         => 'PRD-005',
+            'name'        => 'Teh Melati Kotak 250ml',
+            'price'       => 4500,
+            'stock'       => 40,
+        ]);
+
+        // Kategori 2: Alat Tulis Kantor
         $prod2 = Product::create([
             'category_id' => $catAtk->id,
-            'sku'         => 'PRD-002',
+            'sku'         => 'PRD-006',
             'name'        => 'Buku Catatan Hardcover A5',
             'price'       => 28000,
             'stock'       => 15,
         ]);
 
         Product::create([
+            'category_id' => $catAtk->id,
+            'sku'         => 'PRD-007',
+            'name'        => 'Pulpen Gel Hitam 0.5mm',
+            'price'       => 5000,
+            'stock'       => 60,
+        ]);
+
+        Product::create([
+            'category_id' => $catAtk->id,
+            'sku'         => 'PRD-008',
+            'name'        => 'Kertas HVS A4 70gr (1 Rim)',
+            'price'       => 48000,
+            'stock'       => 12,
+        ]);
+
+        Product::create([
+            'category_id' => $catAtk->id,
+            'sku'         => 'PRD-009',
+            'name'        => 'Map Plastik Kancing Folio',
+            'price'       => 4000,
+            'stock'       => 35,
+        ]);
+
+        Product::create([
+            'category_id' => $catAtk->id,
+            'sku'         => 'PRD-010',
+            'name'        => 'Sticky Notes Warna-Warni',
+            'price'       => 8000,
+            'stock'       => 30,
+        ]);
+
+        // Kategori 3: Aksesoris Elektronik
+        Product::create([
             'category_id' => $catElektronik->id,
-            'sku'         => 'PRD-003',
+            'sku'         => 'PRD-011',
             'name'        => 'Kabel Data USB Type-C Fast Charging',
             'price'       => 45000,
             'stock'       => 12,
+        ]);
+
+        Product::create([
+            'category_id' => $catElektronik->id,
+            'sku'         => 'PRD-012',
+            'name'        => 'Baterai Alkaline AA (Isi 2)',
+            'price'       => 16000,
+            'stock'       => 24,
+        ]);
+
+        Product::create([
+            'category_id' => $catElektronik->id,
+            'sku'         => 'PRD-013',
+            'name'        => 'Kepala Charger 20W Dual Port',
+            'price'       => 65000,
+            'stock'       => 10,
+        ]);
+
+        Product::create([
+            'category_id' => $catElektronik->id,
+            'sku'         => 'PRD-014',
+            'name'        => 'Earphone Kabel Jack 3.5mm',
+            'price'       => 28000,
+            'stock'       => 15,
+        ]);
+
+        Product::create([
+            'category_id' => $catElektronik->id,
+            'sku'         => 'PRD-015',
+            'name'        => 'Mouse Wireless',
+            'price'       => 75000,
+            'stock'       => 8,
         ]);
 
         // 4. Data master pelanggan terdaftar
